@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+*.pdf
+*.png
+*.mp3
+*.mp4
+*.wav
+*.srt
+*.ass
+Panelz_Verze_*/
+job.json
+state.json

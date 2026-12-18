@@ -55,7 +55,11 @@ class PanelzTests(TestCase):
             for c in job['chapters']:
                 text=state_for(folder,c)['scenes'][0]['narration'].lower()
                 self.assertIn('bridge',text)
-            approve_chapters(folder,[1,2])
+            approve_chapters(folder,[1])
+            preview=render_job(folder,provider='local',chapter_limit=1)
+            self.assertTrue(preview.is_file())
+            self.assertFalse((folder/'final_recap_video.mp4').exists())
+            approve_chapters(folder,[2])
             final=render_job(folder,provider='local')
             self.assertTrue(final.is_file())
             self.assertGreater(duration(ffmpeg_path(),final),1)
